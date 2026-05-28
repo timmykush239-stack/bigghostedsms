@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIG GHOSTED.SMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; }
+    .hero { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+  </style>
+</head>
+<body class="bg-gray-950 text-white">
+
+  <header class="bg-black py-4 sticky top-0 border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <img src="https://via.placeholder.com/65x65/FF0000/FFFFFF?text=LOGO" alt="Logo" class="h-16">
+        <h1 class="text-3xl font-bold">BIG <span class="text-red-500">GHOSTED</span>.SMS</h1>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero py-20 text-center">
+    <h2 class="text-5xl font-bold">Premium Virtual Numbers</h2>
+    <p class="text-xl text-gray-300 mt-3">USA • UK • Canada</p>
+    <p class="text-green-400">Pay with OPay</p>
+  </section>
+
+  <section class="py-16 bg-gray-900" id="numbers">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">Country Virtual Numbers</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <div class="bg-gray-800 rounded-3xl p-6">
+          <h3 class="text-2xl font-bold mb-6">🇺🇸 USA</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="selectItem('USA WhatsApp', 4000)" class="bg-gray-700 hover:bg-red-600 p-3 rounded-2xl">WhatsApp - ₦4k</button>
+            <button onclick="selectItem('USA Telegram', 2500)" class="bg-gray-700 hover:bg-red-600 p-3 rounded-2xl">Telegram - ₦2.5k</button>
+            <button onclick="selectItem('USA Signal', 1000)" class="bg-gray-700 hover:bg-red-600 p-3 rounded-2xl">Signal - ₦1k</button>
+            <button onclick="selectItem('USA Tinder', 1000)" class="bg-gray-700 hover:bg-red-600 p-3 rounded-2xl">Tinder - ₦1k</button>
+          </div>
+        </div>
+
+        <div class="bg-gray-800 rounded-3xl p-6">
+          <h3 class="text-2xl font-bold mb-6">🇬🇧 UK</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="selectItem('UK WhatsApp', 3500)" class="bg-gray-700 hover:bg-red-600 p-3 rounded-2xl">WhatsApp - ₦3.5k</button>
+            <button onclick="selectItem('UK Telegram', 2500)" class="bg-gray-700 hover:bg-red-600 p-3 rounded-2xl">Telegram - ₦2.5k</button>
+            <button onclick="selectItem('UK Signal', 1500)" class="bg-gray-700 hover:bg-red-600 p-3 rounded-2xl">Signal - ₦1.5k</button>
+          </div>
+        </div>
+
+        <div class="bg-gray-800 rounded-3xl p-6">
+          <h3 class="text-2xl font-bold mb-6">🇨🇦 Canada</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="selectItem('Canada WhatsApp', 2500)" class="bg-gray-700 hover:bg-red-600 p-3 rounded-2xl">WhatsApp - ₦2.5k</button>
+            <button onclick="selectItem('Canada Telegram', 2000)" class="bg-gray-700 hover:bg-red-600 p-3 rounded-2xl">Telegram - ₦2k</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-gray-900">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-bold mb-12">Premium Wallets</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-gray-800 p-8 rounded-3xl">
+          <h3>Crypto Wallet</h3>
+          <p class="text-5xl font-bold text-green-400 my-4">₦12,000</p>
+          <button onclick="selectItem('Crypto Wallet', 12000)" class="w-full bg-red-600 py-4 rounded-2xl">Buy Now</button>
+        </div>
+        <div class="bg-gray-800 p-8 rounded-3xl">
+          <h3>Virtual Card Wallet</h3>
+          <p class="text-5xl font-bold text-green-400 my-4">₦18,500</p>
+          <button onclick="selectItem('Virtual Card Wallet', 18500)" class="w-full bg-red-600 py-4 rounded-2xl">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment Modal -->
+  <div id="payment-modal" class="hidden fixed inset-0 bg-black/90 flex items-center justify-center z-50">
+    <div class="bg-gray-900 rounded-3xl p-8 max-w-md w-full mx-4">
+      <h3 class="text-2xl font-bold mb-6">Pay with OPay</h3>
+      <div id="order-summary" class="bg-gray-800 p-6 rounded-2xl mb-6"></div>
+      
+      <div class="bg-gray-800 p-6 rounded-2xl mb-6 text-sm">
+        <p><strong>Name:</strong> TAIWO SAMUEL DAUDA</p>
+        <p><strong>Account:</strong> 6545738153</p>
+        <p><strong>Bank:</strong> OPay</p>
+      </div>
+
+      <button onclick="confirmOrder()" class="w-full bg-green-600 py-4 rounded-2xl font-bold">I Have Sent The Money</button>
+      <button onclick="closeModal()" class="w-full mt-3 py-4 border border-gray-600 rounded-2xl">Cancel</button>
+    </div>
+  </div>
+
+  <footer class="bg-black py-10 text-center">
+    <p class="text-xl font-bold">BIG GHOSTED.SMS</p>
+    <p class="text-sm text-gray-500 mt-2">bigghostedsms@gmail.com</p>
+  </footer>
+
+  <script>
+    let currentItem = {};
+    function selectItem(name, price) {
+      currentItem = {name, price};
+      document.getElementById('order-summary').innerHTML = `
+        <p>${name}</p>
+        <p class="text-4xl font-bold text-green-400">₦${price}</p>
+      `;
+      document.getElementById('payment-modal').classList.remove('hidden');
+    }
+    function confirmOrder() {
+      alert("Order Received! Send payment to TAIWO SAMUEL DAUDA - 6545738153 (OPay)");
+      closeModal();
+    }
+    function closeModal() {
+      document.getElementById('payment-modal').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
